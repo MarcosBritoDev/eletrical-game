@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.wire-flow {
+  animation: dash-flow 0.6s linear infinite;
+}
+
+@keyframes motor-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1px, -1.5px); }
+}
+
+.motor-shake {
+  animation: motor-shake 0.12s linear infinite;
+}
+
+@keyframes rotor-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotor-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.rotor-cw {
+  animation: rotor-spin-cw 0.9s linear infinite;
+}
+
+.rotor-ccw {
+  animation: rotor-spin-ccw 0.9s linear infinite;
+}
+
+@keyframes short-flash {
+  0%, 100% { filter: brightness(1); stroke: #dc2626; }
+  25%, 75% { filter: brightness(1.45); stroke: #fef08a; }
+  50% { filter: brightness(1); stroke: #ef4444; }
+}
+
+.short-flash {
+  animation: short-flash 0.25s linear 3;
+}
+
+@keyframes panel-short-flash {
+  0% { background-color: rgba(254, 240, 138, 0.52); }
+  20% { background-color: rgba(239, 68, 68, 0.28); }
+  40% { background-color: rgba(254, 240, 138, 0.35); }
+  100% { background-color: rgba(239, 68, 68, 0); }
+}
+
+.panel-short-flash {
+  animation: panel-short-flash 0.65s ease-out forwards;
+}
+
+@keyframes tutorial-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.15);
+  }
+}
+
+.tutorial-pulse {
+  animation: tutorial-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes terminal-pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.35;
+  }
+}
+
+.terminal-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: terminal-pulse-ring 1.15s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
