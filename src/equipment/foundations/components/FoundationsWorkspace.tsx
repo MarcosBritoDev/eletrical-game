@@ -11,6 +11,7 @@ import {
   Star,
   XCircle,
 } from 'lucide-react';
+import { VisualModeToggle } from '../../../components/VisualModeToggle';
 import { useIndustrialStore } from '../../../store/useIndustrialStore';
 import { FOUNDATION_MODULE_TITLES } from '../levels';
 import { useFoundationsStore } from '../useFoundationsStore';
@@ -44,9 +45,9 @@ export function FoundationsWorkspace() {
   const moduleTitle = FOUNDATION_MODULE_TITLES[level.module] ?? `Bloco ${level.module}`;
 
   return (
-    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-slate-950 text-slate-100">
+    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-transparent text-slate-100">
       {/* Cabeçalho */}
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-3 py-1.5">
+      <header className="surface-metal flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="rounded bg-cyan-600 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white">
             BASE • B{level.module} • F{String(level.order).padStart(2, '0')}
@@ -66,6 +67,7 @@ export function FoundationsWorkspace() {
               Concluída!
             </span>
           )}
+          <VisualModeToggle />
           <button
             type="button"
             onClick={resetLevel}

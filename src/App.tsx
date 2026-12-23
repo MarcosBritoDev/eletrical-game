@@ -12,8 +12,10 @@ import { MotorWidget } from './components/MotorWidget';
 import { MultimeterWidget } from './components/MultimeterWidget';
 import { PanelSVG } from './components/PanelSVG';
 import { PlantaoGeral } from './components/PlantaoGeral';
+import { RealisticBackdrop } from './components/RealisticBackdrop';
 import { Toolbar } from './components/Toolbar';
 import { TutorialCoachmark } from './components/TutorialCoachmark';
+import { VisualModeToggle } from './components/VisualModeToggle';
 import { FoundationsWorkspace } from './equipment/foundations/components/FoundationsWorkspace';
 import { useFoundationsStore } from './equipment/foundations/useFoundationsStore';
 import { HmiNetworksWorkspace } from './equipment/hmi-networks/components/HmiNetworksWorkspace';
@@ -187,116 +189,125 @@ export function App() {
 
   if (activeView === 'hub') {
     return (
-      <>
+      <RealisticBackdrop id="hub">
         <MainHub />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeView === 'inspection-desk') {
-    return <InspectionDesk />;
+    return (
+      <RealisticBackdrop id="inspection-desk">
+        <InspectionDesk />
+      </RealisticBackdrop>
+    );
   }
 
   if (activeView === 'plantao-geral') {
-    return <PlantaoGeral />;
+    return (
+      <RealisticBackdrop id="plantao-geral">
+        <PlantaoGeral />
+      </RealisticBackdrop>
+    );
   }
 
   if (activeEquipmentId === 'foundations') {
     return (
-      <>
+      <RealisticBackdrop id="foundations">
         <FoundationsWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'sensors') {
     return (
-      <>
+      <RealisticBackdrop id="sensors">
         <SensorsWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'plc') {
     return (
-      <>
+      <RealisticBackdrop id="plc">
         <PlcWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'vfd') {
     return (
-      <>
+      <RealisticBackdrop id="vfd">
         <VfdWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'motors') {
     return (
-      <>
+      <RealisticBackdrop id="motors">
         <MotorsWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'pneumatics') {
     return (
-      <>
+      <RealisticBackdrop id="pneumatics">
         <PneumaticsWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'safety') {
     return (
-      <>
+      <RealisticBackdrop id="safety">
         <SafetyWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'hmi-networks') {
     return (
-      <>
+      <RealisticBackdrop id="hmi-networks">
         <HmiNetworksWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   if (activeEquipmentId === 'instrumentation-pid') {
     return (
-      <>
+      <RealisticBackdrop id="instrumentation-pid">
         <InstrumentationPidWorkspace />
         <EquipmentSelector />
         <LevelSelectModal />
-      </>
+      </RealisticBackdrop>
     );
   }
 
   return (
-    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-slate-950 text-slate-100 lg:h-screen lg:overflow-hidden">
-      {/* Cabeçalho compacto */}
-      <header className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-3 py-1.5">
+    <RealisticBackdrop id="panel">
+      <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-transparent text-slate-100 lg:h-screen lg:overflow-hidden">
+        {/* Cabeçalho compacto */}
+        <header className="surface-metal flex items-center justify-between gap-3 border-b border-slate-800 px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="rounded bg-sky-600 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white">
             M{level.module} • L{String(level.order).padStart(2, '0')}
@@ -327,6 +338,7 @@ export function App() {
               {winMessage}
             </span>
           )}
+          <VisualModeToggle />
           <button
             type="button"
             onClick={openHub}
@@ -403,7 +415,8 @@ export function App() {
       <LevelResultBanner />
       <EquipmentSelector />
       <LevelSelectModal />
-    </div>
+      </div>
+    </RealisticBackdrop>
   );
 }
 

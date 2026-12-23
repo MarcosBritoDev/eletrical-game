@@ -60,6 +60,7 @@ import {
 } from '../menu/progressUtils';
 import { useIndustrialStore } from '../store/useIndustrialStore';
 import { getEquipmentCompletedCount, useProgressStore } from '../store/useProgressStore';
+import { VisualModeToggle } from './VisualModeToggle';
 
 const APP_VERSION = 'v1.0.0';
 
@@ -509,9 +510,9 @@ export function MainHub() {
   const lastSessionTrack = lastSession ? getEquipmentTrack(lastSession.equipmentId) : null;
 
   return (
-    <div className="flex min-h-screen w-screen flex-col bg-slate-950 text-slate-100">
+    <div className="flex min-h-screen w-screen flex-col bg-transparent text-slate-100">
       {/* Barra Superior Fixa */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/95 px-3 py-1.5 backdrop-blur">
+      <header className="surface-metal sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-800 px-3 py-1.5 backdrop-blur">
         <div className="flex min-w-0 items-center gap-2">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-sky-500/50 bg-sky-950/70 text-sky-400">
             <Zap className="h-3.5 w-3.5" />
@@ -532,6 +533,7 @@ export function MainHub() {
             <span className="text-slate-600">·</span>
             <span className="font-bold text-sky-400">{globalSummary.percentage}%</span>
           </div>
+          <VisualModeToggle />
           <button
             type="button"
             onClick={() => setBackupOpen(true)}

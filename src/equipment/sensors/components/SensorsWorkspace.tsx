@@ -14,6 +14,7 @@ import {
   Trash2,
   Wrench,
 } from 'lucide-react';
+import { VisualModeToggle } from '../../../components/VisualModeToggle';
 import { useIndustrialStore } from '../../../store/useIndustrialStore';
 import { useSensorsStore } from '../useSensorsStore';
 import { SENSOR_WIRE_COLORS, type SensorToolMode } from '../types';
@@ -69,9 +70,9 @@ export function SensorsWorkspace() {
   }, [tick]);
 
   return (
-    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-slate-950 text-slate-100 lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-transparent text-slate-100 lg:h-screen lg:overflow-hidden">
       {/* Cabeçalho */}
-      <header className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-3 py-1.5">
+      <header className="surface-metal flex items-center justify-between gap-3 border-b border-slate-800 px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white">
             SENSORES • M{level.module} • S{String(level.order).padStart(2, '0')}
@@ -102,6 +103,7 @@ export function SensorsWorkspace() {
               {winMessage}
             </span>
           )}
+          <VisualModeToggle />
           <button
             type="button"
             onClick={openHub}

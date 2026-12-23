@@ -100,6 +100,39 @@
   animation: terminal-pulse-ring 1.15s ease-in-out infinite;
 }
 
+/* Industrial subtle surfaces & LED glows */
+.surface-metal {
+  background-color: rgba(15, 23, 42, 0.9);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(15, 23, 42, 0.02) 42%,
+    rgba(2, 6, 23, 0.22) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.surface-esd {
+  background-color: rgba(13, 28, 24, 0.88);
+  background-image:
+    radial-gradient(rgba(16, 185, 129, 0.05) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(20, 83, 45, 0.14) 0%, rgba(2, 6, 23, 0.28) 100%);
+  background-size: 16px 16px, 100% 100%;
+  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.08);
+}
+
+.led-glow-green {
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65), 0 0 2px rgba(134, 239, 172, 0.85);
+}
+
+.led-glow-red {
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7), 0 0 2px rgba(252, 165, 165, 0.85);
+}
+
+.led-glow-amber {
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.68), 0 0 2px rgba(253, 230, 138, 0.85);
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

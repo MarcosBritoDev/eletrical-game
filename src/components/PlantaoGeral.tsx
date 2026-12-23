@@ -85,6 +85,7 @@ import { MotorWidget } from './MotorWidget';
 import { MultimeterWidget } from './MultimeterWidget';
 import { PanelSVG } from './PanelSVG';
 import { Toolbar } from './Toolbar';
+import { VisualModeToggle } from './VisualModeToggle';
 
 type PlantaoPhase = 'lobby' | 'dispatch' | 'active' | 'feedback' | 'summary';
 type LobbyBottomTab = 'achievements' | 'history';
@@ -506,8 +507,8 @@ export function PlantaoGeral() {
         : `O.S. ${session.currentIndex + 1}/${session.tickets.length}`;
 
     return (
-      <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
-        <header className="z-50 flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/50 bg-slate-950 px-3 py-1.5 shadow-md">
+      <div className="flex h-screen w-screen flex-col overflow-hidden bg-transparent text-slate-100">
+        <header className="surface-metal z-50 flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/50 px-3 py-1.5 shadow-md">
           <div className="flex min-w-0 items-center gap-2 font-mono text-[10px]">
             <span className="flex items-center gap-1 rounded border border-amber-500/60 bg-amber-950/70 px-1.5 py-0.5 font-bold text-amber-300">
               <Radio className="h-3 w-3 animate-pulse" />
@@ -538,6 +539,7 @@ export function PlantaoGeral() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10px]">
+            <VisualModeToggle />
             {session.mode === 'ENDLESS_3_LIVES' && (
               <div className="flex items-center gap-1 rounded border border-rose-500/40 bg-rose-950/50 px-1.5 py-0.5 text-rose-300">
                 {Array.from({ length: ENDLESS_INITIAL_LIVES }).map((_, idx) => (
@@ -629,8 +631,8 @@ export function PlantaoGeral() {
 
   // ========== SHELL PADRÃO (Lobby / Dispatch / Feedback / Summary) ==========
   return (
-    <div className="flex min-h-screen w-screen flex-col bg-slate-950 text-slate-100">
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/95 px-3 py-1.5 backdrop-blur">
+    <div className="flex min-h-screen w-screen flex-col bg-transparent text-slate-100">
+      <header className="surface-metal sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-800 px-3 py-1.5 backdrop-blur">
         <div className="flex items-center gap-2 font-mono">
           <div className="flex h-6 w-6 items-center justify-center rounded border border-amber-500/50 bg-amber-950/60 text-amber-400">
             <Radio className="h-3.5 w-3.5" />
@@ -644,6 +646,7 @@ export function PlantaoGeral() {
         </div>
 
         <div className="flex items-center gap-1.5 font-mono text-[10px]">
+          <VisualModeToggle />
           {phase !== 'lobby' && (
             <button
               type="button"

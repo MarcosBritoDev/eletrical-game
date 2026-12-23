@@ -55,6 +55,7 @@ import {
 } from '../modes/inspection-desk/types';
 import { useIndustrialStore } from '../store/useIndustrialStore';
 import { TheoryBibleModal } from './TheoryBibleModal';
+import { VisualModeToggle } from './VisualModeToggle';
 
 const DOC_TYPE_STYLE: Readonly<Record<InspectionDocumentType, { accent: string; badge: string }>> = {
   OS: { accent: 'border-sky-500/40', badge: 'bg-sky-950/70 text-sky-300 border-sky-700/60' },
@@ -391,9 +392,9 @@ export function InspectionDesk() {
     : null;
 
   return (
-    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-slate-950 text-slate-100 lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen w-screen flex-col overflow-y-auto bg-transparent text-slate-100 lg:h-screen lg:overflow-hidden">
       {/* Barra Superior */}
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-3 py-1.5">
+      <header className="surface-metal flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
@@ -473,6 +474,7 @@ export function InspectionDesk() {
             </>
           )}
 
+          <VisualModeToggle />
           {!isInfinite && (
             <span
               className={`flex items-center gap-1 rounded border px-2 py-0.5 ${
@@ -646,7 +648,7 @@ export function InspectionDesk() {
           <div className="flex min-h-0 flex-1 flex-col gap-2.5 lg:flex-row">
           {/* Esquerda — Mesa de Documentos */}
           <section className="flex min-w-0 flex-1 flex-col gap-2 lg:overflow-y-auto">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5">
+            <div className="surface-esd flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-900/50 px-2.5 py-1.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[10px] font-bold tracking-wider text-slate-300 uppercase">
                   Mesa de Documentos
