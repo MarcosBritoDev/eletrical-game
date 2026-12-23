@@ -59,7 +59,13 @@ describe('Hub Registry (src/menu/hubRegistry.ts)', () => {
     const modes = getHubItemsBySection('modes');
     const tools = getHubItemsBySection('tools');
 
-    expect(modes.map((m) => m.id)).toEqual(['plantao-geral', 'sandbox', 'exam']);
+    expect(modes.map((m) => m.id)).toEqual([
+      'inspection-desk',
+      'plantao-geral',
+      'sandbox',
+      'exam',
+    ]);
+    expect(modes.find((m) => m.id === 'inspection-desk')?.status).toBe('ACTIVE');
     expect(tools.map((t) => t.id)).toEqual(['glossary', 'stats', 'backup']);
     expect(tools.find((t) => t.id === 'backup')?.status).toBe('ACTIVE');
   });

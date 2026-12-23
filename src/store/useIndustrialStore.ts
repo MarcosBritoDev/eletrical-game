@@ -71,7 +71,7 @@ export interface LevelResultSummary {
   readonly hasNextLevel: boolean;
 }
 
-export type AppView = 'hub' | 'workspace';
+export type AppView = 'hub' | 'workspace' | 'inspection-desk' | 'plantao-geral';
 
 interface IndustrialStore {
   activeView: AppView;
@@ -135,6 +135,8 @@ interface IndustrialStore {
   setEquipmentSelectOpen: (open: boolean) => void;
   setActiveView: (view: AppView) => void;
   openHub: () => void;
+  openInspectionDesk: () => void;
+  openPlantaoGeral: () => void;
   openEquipmentLevels: (equipmentId: EquipmentId) => void;
   activateEquipment: (equipmentId: EquipmentId) => void;
   loadLevel: (levelId: string, equipmentId?: EquipmentId) => void;
@@ -986,6 +988,24 @@ export const useIndustrialStore = create<IndustrialStore>((set, get) => ({
     soundEngine.stopAllContinuous();
     set({
       activeView: 'hub',
+      equipmentSelectOpen: false,
+      levelSelectOpen: false,
+    });
+  },
+
+  openInspectionDesk: () => {
+    soundEngine.stopAllContinuous();
+    set({
+      activeView: 'inspection-desk',
+      equipmentSelectOpen: false,
+      levelSelectOpen: false,
+    });
+  },
+
+  openPlantaoGeral: () => {
+    soundEngine.stopAllContinuous();
+    set({
+      activeView: 'plantao-geral',
       equipmentSelectOpen: false,
       levelSelectOpen: false,
     });

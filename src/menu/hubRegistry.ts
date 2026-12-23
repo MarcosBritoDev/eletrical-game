@@ -31,12 +31,23 @@ export const HUB_TRACK_CATEGORIES: readonly HubTrackCategoryOption[] = [
 export const HUB_ITEMS: readonly HubItem[] = [
   // Modos de Jogo
   {
+    id: 'inspection-desk',
+    section: 'modes',
+    title: 'Mesa de Liberação (O.S.)',
+    subtitle: 'Inspecione laudos, placas e normas antes de carimbar Aprovado ou Bloqueado',
+    badge: 'NOVO',
+    status: 'ACTIVE',
+    icon: 'ClipboardCheck',
+    accentColor: 'text-amber-400',
+    route: 'inspection-desk',
+  },
+  {
     id: 'plantao-geral',
     section: 'modes',
     title: 'Plantão Geral (OS Aleatória)',
     subtitle: 'Falhas aleatórias misturando todas as trilhas',
-    badge: 'EM BREVE',
-    status: 'COMING_SOON',
+    badge: 'CROSS-TRACK',
+    status: 'ACTIVE',
     icon: 'Shuffle',
     accentColor: 'text-amber-400',
     route: 'plantao-geral',

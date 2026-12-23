@@ -4,12 +4,14 @@ import { soundEngine } from './audio/soundEngine';
 import { DEFAULT_SIMULATION_TICK_MS } from './engine/simulator';
 import { ControlDoor } from './components/ControlDoor';
 import { EquipmentSelector } from './components/EquipmentSelector';
+import { InspectionDesk } from './components/InspectionDesk';
 import { LevelResultBanner } from './components/LevelResultBanner';
 import { LevelSelectModal } from './components/LevelSelectModal';
 import { MainHub } from './components/MainHub';
 import { MotorWidget } from './components/MotorWidget';
 import { MultimeterWidget } from './components/MultimeterWidget';
 import { PanelSVG } from './components/PanelSVG';
+import { PlantaoGeral } from './components/PlantaoGeral';
 import { Toolbar } from './components/Toolbar';
 import { TutorialCoachmark } from './components/TutorialCoachmark';
 import { FoundationsWorkspace } from './equipment/foundations/components/FoundationsWorkspace';
@@ -191,6 +193,14 @@ export function App() {
         <LevelSelectModal />
       </>
     );
+  }
+
+  if (activeView === 'inspection-desk') {
+    return <InspectionDesk />;
+  }
+
+  if (activeView === 'plantao-geral') {
+    return <PlantaoGeral />;
   }
 
   if (activeEquipmentId === 'foundations') {

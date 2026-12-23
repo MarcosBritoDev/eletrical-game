@@ -7,6 +7,7 @@ import {
   BookOpen,
   BookOpenCheck,
   CheckCircle2,
+  ClipboardCheck,
   Cog,
   Cpu,
   Database,
@@ -63,6 +64,7 @@ import { getEquipmentCompletedCount, useProgressStore } from '../store/useProgre
 const APP_VERSION = 'v1.0.0';
 
 const HUB_ICON_MAP: Readonly<Record<string, LucideIcon>> = {
+  ClipboardCheck,
   Shuffle,
   Wrench,
   Award,
@@ -415,6 +417,8 @@ export function MainHub() {
 
   const records = useProgressStore((s) => s.records);
   const openEquipmentLevels = useIndustrialStore((s) => s.openEquipmentLevels);
+  const openInspectionDesk = useIndustrialStore((s) => s.openInspectionDesk);
+  const openPlantaoGeral = useIndustrialStore((s) => s.openPlantaoGeral);
   const activateEquipment = useIndustrialStore((s) => s.activateEquipment);
   const loadPanelLevel = useIndustrialStore((s) => s.loadLevel);
 
@@ -491,6 +495,14 @@ export function MainHub() {
     }
     if (item.route === 'backup') {
       setBackupOpen(true);
+      return;
+    }
+    if (item.route === 'inspection-desk') {
+      openInspectionDesk();
+      return;
+    }
+    if (item.route === 'plantao-geral') {
+      openPlantaoGeral();
     }
   };
 
